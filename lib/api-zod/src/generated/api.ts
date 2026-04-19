@@ -8,6 +8,28 @@
 import * as zod from "zod";
 
 /**
+ * Sends a message to Mast Ai and returns an AI-generated reply
+ * @summary Send chat message
+ */
+
+export const SendChatMessageBody = zod.object({
+  message: zod.string().min(1),
+  history: zod
+    .array(
+      zod.object({
+        role: zod.enum(["system", "user", "assistant"]),
+        content: zod.string().min(1),
+      }),
+    )
+    .optional(),
+});
+
+export const SendChatMessageResponse = zod.object({
+  reply: zod.string(),
+  model: zod.string(),
+});
+
+/**
  * Returns server health status
  * @summary Health check
  */
