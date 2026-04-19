@@ -29,4 +29,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 - `POST /api/chat` — Mast Ai chat endpoint. Body: `{ "message": "hello", "history": [] }`
 
+## GitHub Push
+
+- GitHub OAuth connection was not completed. If pushing via token, store the token only as the `GITHUB_TOKEN` secret.
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
